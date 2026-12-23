@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff85a2" />
+  <title>En Pondatti-kku Oru Surprise ❤️</title>
+
+  <!-- Romantic & Dramatic Fonts (with graceful fallbacks if opened offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Orbitron:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-pastel">
+  <!-- Ambient Background Layers -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="aurora-layer" aria-hidden="true">
+    <span class="aurora aurora-1"></span>
+    <span class="aurora aurora-2"></span>
+    <span class="aurora aurora-3"></span>
+  </div>
+  <div class="stars-layer" id="starsLayer" aria-hidden="true"></div>
+  <div class="cinema-lines" aria-hidden="true">
+    <span class="scanline"></span>
+    <span class="flare flare-top"></span>
+    <span class="flare flare-bottom"></span>
+  </div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="floating-hearts-layer" id="floatingHeartsLayer" aria-hidden="true"></div>
+
+  <!-- Minimal Love-Progress Hearts -->
+  <header class="top-bar">
+    <div class="progress-hearts" id="progressHearts" aria-label="Story progress">
+      <span class="p-heart active" data-step="1">♥</span>
+      <span class="p-heart" data-step="2">♥</span>
+      <span class="p-heart" data-step="3">♥</span>
+      <span class="p-heart" data-step="4">♥</span>
+      <span class="p-heart" data-step="5">♥</span>
+    </div>
+  </header>
+
+  <!-- Main Single-Page Experience -->
+  <main class="stage" id="stage">
+
+    <!-- SCREEN 1: Did You Love Me? -->
+    <section class="screen active" id="screen1" aria-label="First Question">
+      <div class="glass-card question-card" id="card1">
+        <div class="sparkle-badge">✦ En Azhagiye... Oru Secret Surprise ✦</div>
+
+        <div class="heart-emblem" aria-hidden="true">
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring delay"></div>
+          <span class="big-heart">❤️</span>
+        </div>
+
+        <h1 class="romantic-title">
+          Heyyy Pondatti ❤️ Oru chinna question... Did you love me? 🥺
+        </h1>
+
+        <p class="playful-hint" id="hint1">
+          Yosichu solladi... un heart enna solludhu? 😉
+        </p>
+
+        <div class="btn-arena" id="arena1">
+          <button type="button" class="btn btn-yes" id="yesBtn1">
+            <span class="btn-label">YES ❤️</span>
+          </button>
+          <button type="button" class="btn btn-no" id="noBtn1">
+            NO 🙈
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: First Love Greeting Popup -->
+    <section class="screen" id="screen2" aria-label="Love Greeting">
+      <div class="popup-backdrop"></div>
+      <div class="glass-card popup-card" id="greetingPopup">
+        <div class="corner-heart ch-tl" aria-hidden="true">💖</div>
+        <div class="corner-heart ch-tr" aria-hidden="true">💕</div>
+        <div class="corner-heart ch-bl" aria-hidden="true">💗</div>
+        <div class="corner-heart ch-br" aria-hidden="true">💓</div>
+
+        <div class="sparkle-badge glowing-badge">💌 Unakkaga En Heart-la Irundhu 💌</div>
+
+        <div class="halo-heart" aria-hidden="true">
+          <span class="glow-aura"></span>
+          <span class="orbit orbit-1">✨</span>
+          <span class="orbit orbit-2">💕</span>
+          <span class="center-emoji">🥰</span>
+        </div>
+
+        <h2 class="popup-message">
+          Ennoda life la vandha azhagana gift nee dhaan! ❤️ Unna evlo pudikkum nu words la solla mudiyadhu di! 🥹💕
+        </h2>
+
+        <p class="popup-sub">
+          Innum konjam neram iru... namma azhagana memories paakalam ✨
+        </p>
+
+        <button type="button" class="btn btn-primary btn-glow" id="toMemoriesBtn">
+          Next ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Our Memories – Photo Slideshow -->
+    <section class="screen" id="screen3" aria-label="Our Memories Slideshow">
+      <!-- Active Photo View -->
+      <div class="glass-card memory-card" id="memoryActiveCard">
+        <div class="memory-header">
+          <span class="sparkle-badge">📸 Namma Azhagana Memories 📸</span>
+          <div class="memory-counter" id="memoryCounter">1 / 5</div>
+        </div>
+
+        <div class="photo-stage" id="photoStage">
+          <!-- Decorative Floating Frame Hearts -->
+          <span class="frame-deco deco-1" aria-hidden="true">❤️</span>
+          <span class="frame-deco deco-2" aria-hidden="true">💕</span>
+          <span class="frame-deco deco-3" aria-hidden="true">✨</span>
+          <span class="frame-deco deco-4" aria-hidden="true">💖</span>
+          <span class="frame-deco deco-5" aria-hidden="true">💗</span>
+
+          <figure class="polaroid-frame" id="polaroidFrame">
+            <div class="tape" aria-hidden="true"></div>
+            <div class="photo-viewport">
+              <img
+                id="memoryPhoto"
+                src="photo1.jpg"
+                alt="Namma memory photo"
+                class="memory-img"
+              />
+              <div class="photo-vignette" aria-hidden="true"></div>
+            </div>
+            <figcaption class="photo-caption-wrap">
+              <p class="photo-caption" id="memoryCaption"></p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="slide-dots" id="slideDots" aria-hidden="true"></div>
+
+        <button type="button" class="btn btn-primary btn-glow" id="nextPhotoBtn">
+          Next ➜
+        </button>
+      </div>
+
+      <!-- After 5th Photo Special Ending Card -->
+      <div class="glass-card memory-finale-card hidden" id="memoryFinaleCard">
+        <div class="sparkle-badge glowing-badge">💞 Forever &amp; Always 💞</div>
+
+        <div class="mini-collage" id="miniCollage" aria-hidden="true"></div>
+
+        <h2 class="romantic-title finale-mem-title">
+          Indha memories ellam enakku romba special di! ❤️
+        </h2>
+
+        <p class="popup-sub">
+          Innum oru chinna surprise unakkaga wait pannitu irukku...
+        </p>
+
+        <button type="button" class="btn btn-primary btn-glow btn-surprise" id="oneMoreSurpriseBtn">
+          One More Surprise 💝
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Second Question – Do You Miss Me? -->
+    <section class="screen" id="screen4" aria-label="Second Question">
+      <div class="glass-card question-card miss-card" id="card4">
+        <div class="sparkle-badge">✦ Oru Kadasii Question... 🙈 ✦</div>
+
+        <div class="heart-emblem" aria-hidden="true">
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring delay"></div>
+          <span class="big-heart">🥺</span>
+        </div>
+
+        <h2 class="romantic-title">
+          Enna miss panriya di? 🥺❤️
+        </h2>
+
+        <p class="playful-hint" id="hint4">
+          Unmai mattum dhaan sollanum... solludi! 😉
+        </p>
+
+        <div class="btn-arena" id="arena4">
+          <button type="button" class="btn btn-yes" id="yesBtn4">
+            <span class="btn-label">YES ❤️</span>
+          </button>
+          <button type="button" class="btn btn-no" id="noBtn4">
+            NO 🙈
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Final Screen – Dramatic Countdown to Our Meeting -->
+    <section class="screen screen-countdown" id="screen5" aria-label="Countdown to Meeting">
+      <div class="countdown-wrapper">
+        <div class="cinema-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          Namma Sandhikkura Naal • IST
+        </div>
+
+        <h1 class="countdown-heading">
+          Yayyyyy! Enna paaka vara pora moment vandhutu irukku di! 🥹❤️
+        </h1>
+
+        <p class="countdown-subheading">
+          Innum konjam dhaan... January 17, 2027 kaalaila unna paaka poren! ❤️
+        </p>
+
+        <!-- Dramatic Movie-Style / Doomsday Countdown Timer -->
+        <div class="timer-frame" id="timerFrame" role="timer" aria-live="off">
+          <div class="timer-glow-bar" aria-hidden="true"></div>
+
+          <div class="timer-grid">
+            <div class="time-unit">
+              <div class="digit-box">
+                <span class="digit-value" id="cdDays">00</span>
+                <span class="split-seam" aria-hidden="true"></span>
+              </div>
+              <span class="unit-label">Days</span>
+            </div>
+
+            <div class="colon" aria-hidden="true">:</div>
+
+            <div class="time-unit">
+              <div class="digit-box">
+                <span class="digit-value" id="cdHours">00</span>
+                <span class="split-seam" aria-hidden="true"></span>
+              </div>
+              <span class="unit-label">Hours</span>
+            </div>
+
+            <div class="colon colon-hide-xs" aria-hidden="true">:</div>
+
+            <div class="time-unit">
+              <div class="digit-box">
+                <span class="digit-value" id="cdMinutes">00</span>
+                <span class="split-seam" aria-hidden="true"></span>
+              </div>
+              <span class="unit-label">Minutes</span>
+            </div>
+
+            <div class="colon" aria-hidden="true">:</div>
+
+            <div class="time-unit time-unit-sec">
+              <div class="digit-box digit-box-sec">
+                <span class="digit-value" id="cdSeconds">00</span>
+                <span class="split-seam" aria-hidden="true"></span>
+              </div>
+              <span class="unit-label">Seconds</span>
+            </div>
+          </div>
+
+          <div class="ist-meta" id="istMeta">
+            Target: Jan 17, 2027 • 08:00 AM IST (Asia/Kolkata)
+          </div>
+        </div>
+
+        <!-- Shown automatically once countdown reaches 0 -->
+        <div class="arrived-banner hidden" id="arrivedBanner">
+          🎉 Indha moment vandhuruchu di! Ippo un pakkathulaye irukken! ❤️🥹
+        </div>
+
+        <p class="final-message">
+          Indha countdown mudiyura varaikkum wait panren di... Unna nerla paakura andha oru moment kaga! ❤️🥹
+        </p>
+
+        <div class="final-actions">
+          <button type="button" class="btn-replay" id="replayBtn">
+            Namma Story Marubadiyum Paakalam ↺
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Optional Soft Romantic Music Toggle -->
+  <button
+    type="button"
+    class="music-toggle"
+    id="musicToggle"
+    aria-pressed="false"
+    aria-label="Toggle soft romantic music"
+  >
+    <span class="music-icon" id="musicIcon">♪</span>
+    <span class="music-text" id="musicText">Paatu On</span>
+  </button>
+
+  <!-- Full-Screen Takeover Overlay when YES grows huge on Screen 1 or 4 -->
+  <div class="yes-takeover hidden" id="yesTakeover" aria-live="polite">
+    <button type="button" class="takeover-btn" id="takeoverYesBtn">
+      <span class="takeover-emoji">❤️</span>
+      <span class="takeover-title">YES ❤️</span>
+      <span class="takeover-sub" id="takeoverSub">Vera vazhi illa pondatti... ippo click pannu! 😘</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
